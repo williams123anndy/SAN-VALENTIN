@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ariana 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff9aa2,#ffd1dc);
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:35px 30px;
+    border-radius:25px;
+    max-width:440px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.25);
+    animation:aparecer 1.3s ease;
+    z-index:5;
+}
+
+h1{color:#e63946;font-size:1.9em;}
+.name{font-size:1.2em;margin-bottom:10px;}
+.subtitle{color:#555;margin-bottom:18px;}
+
+.info{
+    background:#fff6f8;
+    border-radius:15px;
+    padding:15px;
+    margin:15px 0;
+    text-align:left;
+}
+
+.note{
+    background:#f8f9fa;
+    border-left:5px solid #e63946;
+    padding:15px;
+    border-radius:10px;
+    margin-top:18px;
+}
+
+.timer{margin-top:10px;font-weight:bold;color:#e63946;}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:1em;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:transform .3s;
+}
+
+#siBtn{background:#e63946;color:white;}
+#noBtn{background:#ccc;color:#444;position:relative;}
+
+.floating{
+    position:fixed;
+    animation:flotar 8s linear infinite;
+    pointer-events:none;
+    z-index:1;
+}
+
+.tag{
+    position:fixed;
+    background:rgba(255,255,255,.9);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:.9em;
+    color:#e63946;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    animation:subir 6s ease forwards;
+}
+
+@keyframes flotar{
+    from{transform:translateY(110vh);opacity:1}
+    to{transform:translateY(-15vh);opacity:0}
+}
+
+@keyframes subir{
+    from{transform:translateY(40px);opacity:0}
+    to{transform:translateY(-80px);opacity:1}
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:scale(.85)}
+    to{opacity:1;transform:scale(1)}
+}
+
+#finalScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:white;
+    font-size:2em;
+    text-align:center;
+    z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>¿Puedo ser tu San Valentín? 💖</h1>
+    <div class="name">Ariana</div>
+
+    <div class="subtitle">
+        No por la fecha… sino porque <strong>mi corazón te eligió</strong> 🌷
+    </div>
+
+    <div class="info">
+        📍 <strong>Lugar:</strong> Sorpresa<br>
+        📅 <strong>Fecha:</strong> 14 de febrero
+    </div>
+
+    <div class="note">
+        📝 <strong>Nota:</strong><br>
+        Mi corazón late por ti desde hace:
+        <div class="timer" id="contador"></div>
+    </div>
+
+    <div class="buttons">
+        <button id="siBtn" onclick="aceptar()">SÍ 💖</button>
+        <button id="noBtn" onmouseover="huir()">No 😶</button>
+    </div>
+</div>
+
+<div id="finalScreen">
+    💖🌷 SÍIIII 🌷💖<br>
+    Te anomuclo, Ariana 🐶❤️
+</div>
+
+<script>
+// CONTADOR REAL
+const inicio=new Date();
+inicio.setDate(inicio.getDate()-212);
+inicio.setMinutes(inicio.getMinutes()-42);
+
+function actualizar(){
+    let d=new Date()-inicio;
+    const dias=Math.floor(d/86400000); d%=86400000;
+    const h=Math.floor(d/3600000); d%=3600000;
+    const m=Math.floor(d/60000);
+    const s=Math.floor((d/1000)%60);
+    contador.innerHTML=`${dias} días : ${h.toString().padStart(2,"0")} horas : ${m.toString().padStart(2,"0")} minutos : ${s.toString().padStart(2,"0")} segundos`;
+}
+setInterval(actualizar,1000); actualizar();
+
+// BOTÓN NO HUYE
+function huir(){
+    noBtn.style.transform=`translate(${Math.random()*220-110}px,${Math.random()*220-110}px)`
+}
+
+// BOTÓN SÍ CRECE
+let sc=1;
+siBtn.onmouseenter=()=>{sc+=.15;siBtn.style.transform=`scale(${sc})`}
+
+// ACEPTAR
+function aceptar(){
+    finalScreen.style.display="flex";
+}
+
+// LLUVIA + APODOS
+const flotantes=["❤️","🌷","🐶","💖"];
+setInterval(()=>{
+    const e=document.createElement("div");
+    e.className="floating";
+    e.innerHTML=flotantes[Math.floor(Math.random()*flotantes.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=20+Math.random()*35+"px";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),8000);
+},300);
+
+// APODOS
+const apodos=[
+    "Mailoksito 💕",
+    "Mailoks 💖",
+    "Mi vida 🫶",
+    "Miamork 🌷",
+    "Te ano 🥹",
+    "Teanomuclo ❤️",
+    "Teanomailoksito 💘",
+    "Teamoooooo 💞",
+    "Te quieramodoromucho 🐶"
+];
+
+setInterval(()=>{
+    const t=document.createElement("div");
+    t.className="tag";
+    t.innerText=apodos[Math.floor(Math.random()*apodos.length)];
+    t.style.left=Math.random()*80+10+"vw";
+    t.style.bottom="30px";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),6000);
+},2500);
+</script>
+
+</body>
+</html>
